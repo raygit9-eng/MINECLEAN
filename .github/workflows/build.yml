@@ -24,9 +24,14 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
           cmdline-tools-version: '14742923'
+          accept-android-sdk-licenses: 'true'
+          log-accepted-android-sdk-licenses: 'false'
+
+      - name: Accept SDK Licenses
+        run: yes | sdkmanager --licenses
 
       - name: Install SDK 34
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
